@@ -25,3 +25,11 @@ function route() {
 
 window.addEventListener('hashchange', route);
 route();
+
+// Off on localhost, where a saved copy would hide edits or leak into other projects on the same port. Add ?sw to test it there.
+const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+if ('serviceWorker' in navigator && (!isLocal || new URLSearchParams(location.search).has('sw'))) {
+  navigator.serviceWorker.register('sw.js').catch(() => {
+    /* offline support is optional */
+  });
+}

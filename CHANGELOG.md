@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Works offline and can be installed to a phone or desktop, after one visit online.
+- "Copy hand as text" on the review page. Players are named by position, never by screen name.
+- Type cards such as `Ah` or `10s` on the equity page.
+
+### Fixed
+
+- Picking a card after switching a player to a range or random hand no longer puts it in that player's hidden slot.
+
 ## [1.0.0] - 2026-11-22
 
 ### Added

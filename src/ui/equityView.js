@@ -3,6 +3,7 @@ import { CATEGORY_NAMES, RANKS, SUIT_SYMBOLS, card, cardToString } from '../engi
 import { compressRange, parseRange, rangeStats } from '../engine/ranges.js';
 import { calculateEquity } from '../engine/equity.js';
 import { presetById } from '../data/spots.js';
+import { cardTyper } from './cardTyping.js';
 import { $, cardHTML, debounce, esc, jobCounter, pct, presetOptions } from './dom.js';
 import { go, nav } from './nav.js';
 
@@ -36,6 +37,16 @@ export function init() {
   $('#eqPicker').addEventListener('click', (e) => {
     const b = e.target.closest('[data-card]');
     if (b && !b.disabled) placeCard(+b.dataset.card);
+  });
+  const typeKey = cardTyper();
+  document.addEventListener('keydown', (e) => {
+    if ($('#v-equity').hidden || e.ctrlKey || e.metaKey || e.altKey || e.key === 'Shift') return;
+    if (e.target.closest?.('input, textarea, select')) return;
+    const c = typeKey(e.key);
+    if (c == null) return;
+    if (usedCards().has(c)) $('#eqHint').textContent = `${cardToString(c)} is already in use.`;
+    else if (placeCard(c)) $('#eqHint').textContent = `Added ${cardToString(c)}.`;
+    else $('#eqHint').textContent = 'Every slot is full. Click a card to remove it.';
   });
   $('#eqAdd').onclick = () => {
     if (state.players.length >= 6) return;
@@ -137,14 +148,17 @@ function nextEmpty() {
 }
 
 function placeCard(c) {
-  const a = state.active || nextEmpty();
-  if (!a) return;
+  let a = state.active;
+  // The active slot disappears when its player switches to a range or a random hand.
+  if (!a || (a.b == null && state.players[a.p].mode !== 'cards')) a = nextEmpty();
+  if (!a) return false;
   if (a.b != null) {
     const firstGap = state.board.findIndex((x) => x == null);
     state.board[firstGap >= 0 && firstGap < a.b ? firstGap : a.b] = c;
   } else state.players[a.p].cards[a.k] = c;
   state.active = nextEmpty();
   refresh();
+  return true;
 }
 
 function render() {
