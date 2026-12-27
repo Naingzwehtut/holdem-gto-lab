@@ -15,6 +15,11 @@ export function cardHTML(c, cls = '') {
 }
 export const cardsHTML = (arr, cls = '') => `<span class="cards">${arr.map((c) => cardHTML(c, cls)).join('')}</span>`;
 
+/** When the panels are stacked, bring a detail panel that is below the fold into view. */
+export function reveal(el) {
+  if (el.getBoundingClientRect().top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: 'smooth' });
+}
+
 export function debounce(fn, ms) {
   let t;
   return (...args) => {
