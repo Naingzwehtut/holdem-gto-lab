@@ -151,7 +151,8 @@ a {
   max-width: 75ch;
 }
 @media (hover: none) {
-  .key-hint {
+  .key-hint,
+  .btn kbd {
     display: none;
   }
 }
@@ -995,9 +996,6 @@ table.tbl {
   .learn {
     grid-template-columns: minmax(0, 1fr);
   }
-  .toc {
-    display: none;
-  }
 }
 .toc {
   position: sticky;
@@ -1225,5 +1223,153 @@ kbd.inv {
   }
   .freq {
     grid-template-columns: 5.2rem minmax(0, 1fr) 3rem;
+  }
+}
+
+/* phones and small tablets */
+.grid.building {
+  touch-action: none;
+}
+.pick-line {
+  display: none;
+}
+@media (max-width: 920px) {
+  #rgDetail,
+  #hhDetail {
+    scroll-margin-top: 108px;
+  }
+  .pick-line {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 0.9rem;
+    text-align: left;
+  }
+}
+@media (max-width: 880px) {
+  .toc {
+    position: static;
+    flex-flow: row wrap;
+    gap: 6px;
+  }
+  .toc a {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    padding: 8px 12px;
+  }
+  .lesson {
+    scroll-margin-top: 108px;
+  }
+}
+@media (max-width: 880px) {
+  .top .wrap {
+    gap: 2px 12px;
+    justify-content: space-between;
+    padding-bottom: 4px;
+  }
+  .wide {
+    display: none;
+  }
+  .gh-link {
+    padding: 8px;
+    margin-right: -8px;
+  }
+  nav.tabs {
+    order: 1;
+    flex: 1 0 100%;
+    gap: 0;
+    justify-content: space-between;
+  }
+  nav.tabs a {
+    padding: 10px clamp(3px, 1vw, 12px);
+    font-size: clamp(0.76rem, 3.6vw, 0.94rem);
+  }
+  nav.tabs a::first-letter {
+    text-transform: uppercase;
+  }
+}
+/* A phone on its side is too short to keep the header on screen. */
+@media (max-height: 480px) {
+  .top {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  main {
+    padding-block: 20px 32px;
+  }
+  .lede {
+    font-size: 0.95rem;
+  }
+  .grid {
+    min-width: 0;
+  }
+  .cell {
+    font-size: clamp(0.5rem, 2.5vw, 0.74rem);
+  }
+  .chips .lbl {
+    flex-basis: 100%;
+  }
+  /* Seven cards a row, with each suit starting on a new line. */
+  .picker {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .picker button {
+    flex-direction: row;
+    justify-content: center;
+    gap: 2px;
+    min-height: 40px;
+    align-items: center;
+    font-size: 1rem;
+  }
+  .picker button:nth-child(13n + 1) {
+    grid-column-start: 1;
+  }
+  .tbl th {
+    white-space: normal;
+  }
+  .tbl th,
+  .tbl td {
+    padding-inline: 4px;
+  }
+  .tbl.hands {
+    font-size: 0.8rem;
+  }
+  .acts {
+    align-self: stretch;
+    flex-wrap: nowrap;
+  }
+  .acts .btn {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 8px;
+  }
+}
+@media (hover: none) {
+  .btn,
+  .btn.small,
+  .chip,
+  .seg button {
+    min-height: 40px;
+  }
+  .x {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  input[type='range'] {
+    min-height: 32px;
+  }
+  input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+  }
+  /* iOS zooms the page when a focused field is smaller than 16px. */
+  input[type='text'],
+  input[type='number'],
+  select,
+  textarea {
+    font-size: 16px;
   }
 }

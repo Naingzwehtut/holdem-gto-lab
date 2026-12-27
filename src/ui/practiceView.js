@@ -255,7 +255,7 @@ function renderPreflop() {
     </div>
     <h3>How grading works</h3>
     <ul class="notes"><li><b>Correct</b>: the chart takes your action at least half the time.</li><li><b>Acceptable</b>: a mixed hand where your action is used 20–49% of the time.</li><li><b>Mistake</b>: the chart rarely or never does this.</li></ul>
-    <p class="muted small-text">Hands are weighted toward the edges of each range, where decisions are hardest. Keys: <kbd>F</kbd> fold, <kbd>C</kbd> call, <kbd>R</kbd> raise, <kbd>N</kbd> next.</p>`;
+    <p class="muted small-text">Hands are weighted toward the edges of each range, where decisions are hardest. <span class="key-hint">Keys: <kbd>F</kbd> fold, <kbd>C</kbd> call, <kbd>R</kbd> raise, <kbd>N</kbd> next.</span></p>`;
 }
 
 function renderMath() {

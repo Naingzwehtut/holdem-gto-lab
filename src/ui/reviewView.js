@@ -4,7 +4,7 @@ import { SPOT } from '../data/spots.js';
 import { gradePreflop, guessVillainPreset, heroDecisions, heroNet, parseHandHistories, sessionStats } from '../review/handHistory.js';
 import { handToText } from '../review/handText.js';
 import { drawDemoTable, scanImage } from '../review/scanner.js';
-import { $, $$, cardsHTML, esc, fmt, freqBars, pct } from './dom.js';
+import { $, $$, cardsHTML, esc, fmt, freqBars, pct, reveal } from './dom.js';
 import { nav } from './nav.js';
 
 const state = { hands: [], sel: 0, scan: null, image: null };
@@ -36,6 +36,7 @@ export function init() {
     state.sel = +row.dataset.h;
     renderList();
     renderDetail();
+    reveal($('#hhDetail'));
   });
 
   // screenshot scanner
@@ -194,7 +195,7 @@ async function copyHand(hand) {
     box.value = text;
     box.hidden = false;
     box.select();
-    msg.textContent = 'Copying is blocked here. Press Ctrl+C or ⌘C.';
+    msg.textContent = 'Copying is blocked here. Copy the selected text below.';
   }
 }
 

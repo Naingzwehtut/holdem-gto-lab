@@ -3,7 +3,7 @@ import { COMBOS, HAND_CLASSES, comboCount, compressRange, parseRange, rangeStats
 import { calculateEquity } from '../engine/equity.js';
 import { SPOTS, SPOT, describeSpot } from '../data/spots.js';
 import { handNotes } from '../data/notes.js';
-import { $, $$, cardsHTML, esc, freqBackground, freqBars, jobCounter, pct } from './dom.js';
+import { $, $$, cardsHTML, esc, freqBackground, freqBars, jobCounter, pct, reveal } from './dom.js';
 import { go, nav } from './nav.js';
 
 const state = { spot: 'BBvBTN', sel: 'A5s', mode: 'chart', brush: 1, build: new Map(), painting: false, paintW: 1 };
@@ -38,6 +38,8 @@ export function init() {
     const b = e.target.closest('.cell');
     if (!b || state.mode !== 'build') return;
     e.preventDefault();
+    // Touch keeps sending events to the first cell unless it is released.
+    if (b.hasPointerCapture(e.pointerId)) b.releasePointerCapture(e.pointerId);
     state.painting = true;
     const cur = state.build.get(b.dataset.c) || 0;
     state.paintW = cur === state.brush ? 0 : state.brush;
@@ -48,11 +50,14 @@ export function init() {
     const b = e.target.closest('.cell');
     if (b) paint(b.dataset.c);
   });
-  window.addEventListener('pointerup', () => {
+  const stopPainting = () => {
     if (!state.painting) return;
     state.painting = false;
     $('#bdText').value = compressRange(state.build);
-  });
+  };
+  window.addEventListener('pointerup', stopPainting);
+  window.addEventListener('pointercancel', stopPainting);
+  $('#rgPick').onclick = () => reveal($('#rgDetail'));
   grid.addEventListener('click', (e) => {
     const b = e.target.closest('.cell');
     if (!b || state.mode !== 'chart') return;
@@ -155,6 +160,8 @@ function render() {
   $$('#v-ranges [data-mode]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === state.mode));
   $('#rgBuild').hidden = state.mode !== 'build';
   $('#rgDetail').hidden = state.mode === 'build';
+  $('#rgPick').hidden = state.mode === 'build';
+  $('#rgGrid').classList.toggle('building', state.mode === 'build');
   if (state.mode === 'build') {
     $('#rgTitle').textContent = 'Range builder';
     $$('#rgGrid .cell').forEach((b) => {
@@ -197,6 +204,14 @@ function renderGrid() {
 async function renderDetail() {
   const s = SPOT[state.spot];
   const cls = state.sel;
+  const f = s.fr[cls];
+  const plays = [
+    [s.raiseName, f[0]],
+    ['Call', f[1]],
+    ['Fold', f[2]],
+  ].filter((x) => x[1] > 0.001);
+  $('#rgPick').innerHTML =
+    `<span><b class="mono">${cls}</b> ${plays.map(([n, x]) => `${esc(n)} ${pct(x, 0)}`).join(' · ')}</span><span class="muted">Details ↓</span>`;
   const vsText = s.vs ? `${s.vs} opening range` : 'a random hand';
   $('#rgDetail').innerHTML = `
     <div class="row between start">
