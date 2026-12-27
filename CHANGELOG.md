@@ -19,6 +19,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Picking a card after switching a player to a range or random hand no longer puts it in that player's hidden slot.
 - Dragging a finger across the range builder paints every hand it crosses.
+- After an update, returning visitors get the new version straight away instead of a mix of old and new files.
 
 ## [1.0.0] - 2026-11-22
 
