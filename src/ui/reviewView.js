@@ -2,6 +2,7 @@
 import { cardToString, parseCards } from '../engine/cards.js';
 import { SPOT } from '../data/spots.js';
 import { gradePreflop, guessVillainPreset, heroDecisions, heroNet, parseHandHistories, sessionStats } from '../review/handHistory.js';
+import { handToText } from '../review/handText.js';
 import { drawDemoTable, scanImage } from '../review/scanner.js';
 import { $, $$, cardsHTML, esc, fmt, freqBars, pct } from './dom.js';
 import { nav } from './nav.js';
@@ -166,7 +167,11 @@ function renderDetail() {
         : ''
     }
     ${shown.length ? `<p class="small-text">Shown down: ${shown.map(([p, c]) => `<b>${esc(p)}</b> ${c.map(cardToString).join(' ')}`).join(', ')}</p>` : ''}
-    <div class="timeline">${timeline}</div>`;
+    <div class="timeline">${timeline}</div>
+    <div class="row"><button type="button" class="btn small" id="hhCopy">Copy hand as text</button><span class="muted small-text" id="hhCopyMsg" role="status"></span></div>
+    <textarea id="hhCopyText" aria-label="Hand as text" rows="5" readonly hidden></textarea>`;
+
+  $('#hhCopy').onclick = () => copyHand(h);
 
   if (g && g.spotId) $('#hhChart').onclick = () => nav.openRanges(g.spotId, g.cls);
   $$('[data-dec]', out).forEach((b) => {
@@ -175,6 +180,22 @@ function renderDetail() {
       nav.openAnalyzer({ hero: h.heroCards, board: dec.board, pot: dec.potBb, bet: dec.betBb, presetId: preset });
     };
   });
+}
+
+async function copyHand(hand) {
+  const text = handToText(hand);
+  const msg = $('#hhCopyMsg');
+  const box = $('#hhCopyText');
+  try {
+    await navigator.clipboard.writeText(text);
+    msg.textContent = 'Copied. Players are shown by position, not name.';
+  } catch {
+    // Clipboard access can be blocked, so show the text ready to copy by hand.
+    box.value = text;
+    box.hidden = false;
+    box.select();
+    msg.textContent = 'Copying is blocked here. Press Ctrl+C or ⌘C.';
+  }
 }
 
 function loadImageFile(file) {

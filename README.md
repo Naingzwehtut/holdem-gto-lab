@@ -59,11 +59,13 @@ npm start            # http://localhost:5173
 
 `npm start` runs a tiny dependency-free static server. Any static server works, because the app is plain HTML, CSS and ES modules.
 
+After one visit the live app also works offline, and you can install it from your browser's menu. Offline support is off on localhost; open `http://localhost:5173/?sw` to test it.
+
 For development:
 
 ```bash
 npm install          # ESLint and Prettier only
-npm test             # 26 tests: evaluator, equity, ranges, hand histories, scanner
+npm test             # 35 tests: evaluator, equity, ranges, hand histories, scanner, offline files
 npm run check        # lint + tests
 ```
 
@@ -96,7 +98,7 @@ This is a **study and post-session review** tool.
 - [ ] Postflop c-bet frequency drills by board texture
 - [ ] Hand histories from Winamax, iPoker, 888 and ACR
 - [ ] Range vs range equity heatmaps
-- [ ] Installable PWA with offline support
+- [x] Installable PWA with offline support
 - [ ] Translations
 
 Ideas and votes are welcome in [Issues](https://github.com/Naingzwehtut/holdem-gto-lab/issues).

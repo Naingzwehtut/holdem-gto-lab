@@ -4,6 +4,8 @@ Hold'em GTO Lab is a static site written in plain ES modules. There is no framew
 
 ```
 index.html            page shell and lesson text
+sw.js                 offline support: network first, saved copy as fallback
+manifest.webmanifest  name and icons for the installed app
 src/
   main.js             initialises every view, routes on the URL hash
   styles.css          design tokens (light and dark) and components
@@ -17,6 +19,7 @@ src/
     notes.js          plain-language explanations per hand
   review/
     handHistory.js    PokerStars / GGPoker parser, preflop grading, decisions
+    handText.js       shareable text summary of a hand
     scanner.js        screenshot card recognition
   ui/                 one module per view, plus shared helpers
 tests/                node:test suites for engine, data and review code

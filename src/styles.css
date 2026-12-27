@@ -150,6 +150,11 @@ a {
   color: var(--muted);
   max-width: 75ch;
 }
+@media (hover: none) {
+  .key-hint {
+    display: none;
+  }
+}
 .small-text {
   font-size: 0.86rem;
 }
