@@ -64,7 +64,9 @@ self.addEventListener('fetch', (e) => {
 
 async function networkFirst(event, key) {
   const cache = await caches.open(CACHE);
-  const network = fetch(event.request).then(async (res) => {
+  const isApp = urls.has(key);
+  const network = fetch(event.request, isApp ? { cache: 'no-cache' } : {}).then(async (reply) => {
+    const res = isApp && reply.ok ? alwaysCheck(reply) : reply;
     // Font stylesheets are cross-origin, so their responses are opaque.
     if (res.ok || res.type === 'opaque') await cache.put(key, res.clone()).catch(() => {});
     return res;
@@ -77,4 +79,14 @@ async function networkFirst(event, key) {
   const res = await Promise.race([network.catch(() => saved), late]);
   clearTimeout(timer);
   return res.status >= 500 ? saved : res;
+}
+
+/**
+ * GitHub Pages lets browsers reuse files for 10 minutes, which can mix old and new files after an update.
+ * This makes the page check for a newer copy every time instead.
+ */
+function alwaysCheck(res) {
+  const headers = new Headers(res.headers);
+  headers.set('Cache-Control', 'no-cache');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
